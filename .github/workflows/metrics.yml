@@ -20,9 +20,7 @@ jobs:
       - name: Generate GitHub metrics
         uses: lowlighter/metrics@latest
         with:
-          # 建议在仓库 Secrets 中配置 METRICS_TOKEN (PAT: repo, read:org, read:user)
-          # 未配置时会自动回退到 GITHUB_TOKEN（部分深度统计插件如 traffic/lines/indepth 需要 PAT）
-          token: ${{ secrets.METRICSTOKEN || secrets.METRICSTOKEN}}
+          token: ${{ secrets.METRICSTOKEN || secrets.GITHUB_TOKEN }}
           user: ChiamZhang
           template: classic
           base: header, activity, community, repositories, metadata
@@ -31,17 +29,29 @@ jobs:
           config_octicon: yes
           config_timezone: Asia/Shanghai
           config_twemoji: yes
-          plugin_achievements: yes
-          plugin_achievements_display: compact
-          plugin_achievements_secrets: yes
-          plugin_achievements_threshold: X
-          plugin_followup: yes
-          plugin_followup_indepth: yes
-          plugin_followup_sections: repositories
+
+          # 个人简介与置顶仓库
           plugin_introduction: yes
           plugin_introduction_title: yes
+          plugin_repositories: yes
+
+          # 提交日历（全年 + 多年对比）
           plugin_isocalendar: yes
           plugin_isocalendar_duration: full-year
+          plugin_calendar: yes
+
+          # 编码习惯（活跃时段图表 + 趣味统计）
+          plugin_habits: yes
+          plugin_habits_charts: yes
+          plugin_habits_facts: yes
+
+          # 最近动态与代码片段
+          plugin_activity: yes
+          plugin_activity_limit: 5
+          plugin_activity_days: 14
+          plugin_code: yes
+
+          # 语言与代码行数统计
           plugin_languages: yes
           plugin_languages_analysis_timeout: 15
           plugin_languages_analysis_timeout_repositories: 7.5
@@ -59,10 +69,12 @@ jobs:
           plugin_lines_history_limit: 1
           plugin_lines_repositories_limit: 4
           plugin_lines_sections: base
-          plugin_people: yes
-          plugin_people_limit: 52
-          plugin_people_size: 28
-          plugin_people_types: followers, following
+
+          # 仓库运营：Issue/PR、流量、Star 趋势、主题标签
+          plugin_followup: yes
+          plugin_followup_indepth: yes
+          plugin_followup_sections: repositories
+          plugin_traffic: yes
           plugin_stargazers: yes
           plugin_stargazers_charts: yes
           plugin_stargazers_charts_type: classic
@@ -71,7 +83,20 @@ jobs:
           plugin_topics_limit: 52
           plugin_topics_mode: icons
           plugin_topics_sort: stars
-          plugin_traffic: yes
           repositories_forks: yes
+
+          # 社区互动：贡献、讨论、表情回应、Gists、Star 与关注者
+          plugin_notable: yes
+          plugin_discussions: yes
+          plugin_reactions: yes
+          plugin_gists: yes
+          plugin_stars: yes
+          plugin_stars_limit: 4
+          plugin_starlists: yes
+          plugin_people: yes
+          plugin_people_limit: 52
+          plugin_people_size: 28
+          plugin_people_types: followers, following
+
           output_action: commit
           committer_message: '更新 GitHub Metrics [skip ci]'
